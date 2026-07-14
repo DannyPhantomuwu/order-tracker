@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1>Crear orden</h1>
+<form action="/orders" method="POST">
+  <label>Número de factura:</label>
+  <input type="text" name="invoiceNumber" required><br><br>
+
+  <label>Nombre del cliente:</label>
+  <input type="text" name="clientName" required><br><br>
+
+  <label>Teléfono:</label>
+  <input type="text" name="clientPhone"><br><br>
+
+  <label>Descripción:</label>
+  <textarea name="description"></textarea><br><br>
+
+  <label>Departamento:</label>
+  <select name="departmentId">
+    <option value="">-- Sin asignar --</option>
+    <% departments.forEach(d => { %>
+      <option value="<%= d.id %>"><%= d.name %></option>
+    <% }) %>
+  </select><br><br>
+
+  <button type="submit">Guardar</button>
+</form>
+<%- include('../partials/footer') %>

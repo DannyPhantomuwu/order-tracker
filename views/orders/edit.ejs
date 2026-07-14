@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<h1>Editar orden <%= order.invoiceNumber %></h1>
+
+<h2>Datos generales</h2>
+<form action="/orders/<%= order.id %>" method="POST">
+  <label>Nombre del cliente:</label>
+  <input type="text" name="clientName" value="<%= order.clientName %>" required><br><br>
+
+  <label>Teléfono:</label>
+  <input type="text" name="clientPhone" value="<%= order.clientPhone || '' %>"><br><br>
+
+  <label>Descripción:</label>
+  <textarea name="description"><%= order.description || '' %></textarea><br><br>
+
+  <label>Departamento:</label>
+  <select name="departmentId">
+    <option value="">-- Sin asignar --</option>
+    <% departments.forEach(d => { %>
+      <option value="<%= d.id %>" <%= d.id === order.departmentId ? 'selected' : '' %>><%= d.name %></option>
+    <% }) %>
+  </select><br><br>
+
+  <button type="submit">Actualizar datos</button>
+</form>
+
+<hr>
+<h2>Cambiar estado</h2>
+<p>Estado actual: <strong><%= order.status %></strong></p>
+<form action="/orders/<%= order.id %>/status" method="POST" enctype="multipart/form-data">
+  <label>Nuevo estado:</label>
+  <select name="status" id="statusSelect" onchange="toggleFields()">
+    <option value="pendiente" <%= order.status === 'pendiente' ? 'selected' : '' %>>Pendiente</option>
+    <option value="en_proceso" <%= order.status === 'en_proceso' ? 'selected' : '' %>>En proceso</option>
+    <option value="en_ruta" <%= order.status === 'en_ruta' ? 'selected' : '' %>>En ruta</option>
+    <option value="entregado" <%= order.status === 'entregado' ? 'selected' : '' %>>Entregado</option>
+  </select><br><br>
+
+  <div id="processFields">
+    <label>Nombre del proceso:</label>
+    <input type="text" name="processName" value="<%= order.processName || '' %>" placeholder="Ej. Lavado, Planchado"><br><br>
+    <label>Fecha del proceso:</label>
+    <input type="date" name="processDate"><br><br>
+  </div>
+
+  <div id="photoField">
+    <label>Foto de evidencia (requerida si el estado es "En ruta" o "Entregado"):</label>
+    <input type="file" name="photo" accept="image/*"><br><br>
+  </div>
+
+  <button type="submit">Actualizar estado</button>
+</form>
+
+<script>
+  function toggleFields() {
+    var status = document.getElementById('statusSelect').value;
+    document.getElementById('processFields').style.display =
+      (status === 'en_proceso') ? 'block' : 'none';
+    document.getElementById('photoField').style.display =
+      (status === 'en_ruta' || status === 'entregado') ? 'block' : 'none';
+  }
+  toggleFields();
+</script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1>Órdenes archivadas</h1>
+<p><a href="/orders">Volver al listado activo</a></p>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Factura</th><th>Cliente</th><th>Estado</th><th>Archivada el</th><th>Acciones</th>
+  </tr>
+  <% orders.forEach(o => { %>
+    <tr>
+      <td><%= o.invoiceNumber %></td>
+      <td><%= o.clientName %></td>
+      <td><%= o.status %></td>
+      <td><%= o.deletedAt ? o.deletedAt.toLocaleString() : '-' %></td>
+      <td>
+        <form action="/orders/<%= o.id %>/restore" method="POST" style="display:inline">
+          <button type="submit">Restaurar</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

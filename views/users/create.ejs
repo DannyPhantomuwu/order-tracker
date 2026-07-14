@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<h1>Crear usuario</h1>
+<form action="/users" method="POST">
+  <label>Nombre:</label>
+  <input type="text" name="name" required><br><br>
+
+  <label>Correo:</label>
+  <input type="email" name="email" required><br><br>
+
+  <label>Contraseña:</label>
+  <input type="password" name="password" required><br><br>
+
+  <label>Rol:</label>
+  <select name="roleId" required>
+    <% roles.forEach(r => { %>
+      <option value="<%= r.id %>"><%= r.name %></option>
+    <% }) %>
+  </select><br><br>
+
+  <label>Departamento:</label>
+  <select name="departmentId">
+    <option value="">-- Sin departamento --</option>
+    <% departments.forEach(d => { %>
+      <option value="<%= d.id %>"><%= d.name %></option>
+    <% }) %>
+  </select><br><br>
+
+  <button type="submit">Guardar</button>
+</form>
+<%- include('../partials/footer') %>

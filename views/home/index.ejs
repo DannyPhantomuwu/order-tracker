@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<h1>Consulta el estado de tu orden</h1>
+<form action="/buscar" method="GET">
+  <label>Número de factura:</label>
+  <input type="text" name="invoiceNumber" value="<%= query %>" placeholder="Ej. F-0001" required>
+  <button type="submit">Buscar</button>
+</form>
+
+<% if (notFound) { %>
+  <p style="color:red;">No se encontró ninguna orden con el número de factura "<%= query %>".</p>
+<% } %>
+
+<% if (result) { %>
+  <hr>
+  <h2>Resultado</h2>
+  <p><strong>Factura:</strong> <%= result.invoiceNumber %></p>
+  <p><strong>Cliente:</strong> <%= result.clientName %></p>
+
+  <% if (result.status === 'entregado') { %>
+    <p><strong>Estado:</strong> Entregado</p>
+    <% if (result.photoDelivered) { %>
+      <p>Foto de evidencia de entrega:</p>
+      <img src="/public/<%= result.photoDelivered %>" alt="Foto de entrega" width="300">
+    <% } else { %>
+      <p>(Sin foto de evidencia registrada)</p>
+    <% } %>
+  <% } else if (result.status === 'en_proceso') { %>
+    <p><strong>Estado:</strong> En proceso</p>
+    <p><strong>Proceso actual:</strong> <%= result.processName || 'No especificado' %></p>
+    <p><strong>Fecha del proceso:</strong> <%= result.processDate ? result.processDate.toLocaleString() : 'No especificada' %></p>
+  <% } else if (result.status === 'en_ruta') { %>
+    <p><strong>Estado:</strong> En ruta</p>
+    <% if (result.photoInRoute) { %>
+      <p>Foto de evidencia en ruta:</p>
+      <img src="/public/<%= result.photoInRoute %>" alt="Foto en ruta" width="300">
+    <% } %>
+  <% } else { %>
+    <p><strong>Estado:</strong> Pendiente</p>
+  <% } %>
+<% } %>
+<%- include('../partials/footer') %>

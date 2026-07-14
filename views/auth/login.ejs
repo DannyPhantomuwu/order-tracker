@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h1>Iniciar sesión</h1>
+<form action="/login" method="POST">
+  <label>Correo:</label>
+  <input type="email" name="email" required><br><br>
+  <label>Contraseña:</label>
+  <input type="password" name="password" required><br><br>
+  <button type="submit">Entrar</button>
+</form>
+<p><em>Usuario de prueba: admin@tienda.com / password123</em></p>
+<%- include('../partials/footer') %>

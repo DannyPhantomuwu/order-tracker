@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1>Órdenes</h1>
+<p><a href="/orders/create">+ Crear orden</a> | <a href="/orders/archived">Ver archivadas</a></p>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Factura</th><th>Cliente</th><th>Estado</th><th>Departamento</th><th>Creada</th><th>Acciones</th>
+  </tr>
+  <% orders.forEach(o => { %>
+    <tr>
+      <td><%= o.invoiceNumber %></td>
+      <td><%= o.clientName %></td>
+      <td><%= o.status %></td>
+      <td><%= o.department ? o.department.name : '-' %></td>
+      <td><%= o.createdAt.toLocaleString() %></td>
+      <td>
+        <a href="/orders/<%= o.id %>">Ver</a> |
+        <a href="/orders/<%= o.id %>/edit">Editar</a> |
+        <form action="/orders/<%= o.id %>/delete" method="POST" style="display:inline"
+              onsubmit="return confirm('¿Archivar esta orden?');">
+          <button type="submit">Archivar</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

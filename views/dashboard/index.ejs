@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h1>Dashboard</h1>
+<ul>
+  <li>Total de órdenes: <%= stats.totalOrders %></li>
+  <li>Pendientes: <%= stats.pending %></li>
+  <li>En proceso: <%= stats.inProcess %></li>
+  <li>Entregadas: <%= stats.delivered %></li>
+  <li>Total de usuarios: <%= stats.totalUsers %></li>
+</ul>
+
+<h2>Accesos rápidos</h2>
+<ul>
+  <li><a href="/users">Gestión de usuarios</a></li>
+  <li><a href="/users/create">Crear nuevo usuario</a></li>
+  <li><a href="/orders">Gestión de órdenes</a></li>
+  <li><a href="/orders/create">Crear nueva orden</a></li>
+  <li><a href="/orders/archived">Órdenes archivadas</a></li>
+</ul>
+<%- include('../partials/footer') %>

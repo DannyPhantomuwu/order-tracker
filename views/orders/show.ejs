@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h1>Orden <%= order.invoiceNumber %></h1>
+<p><strong>Cliente:</strong> <%= order.clientName %></p>
+<p><strong>Teléfono:</strong> <%= order.clientPhone || '-' %></p>
+<p><strong>Descripción:</strong> <%= order.description || '-' %></p>
+<p><strong>Estado:</strong> <%= order.status %></p>
+<p><strong>Departamento:</strong> <%= order.department ? order.department.name : '-' %></p>
+<p><strong>Creada por:</strong> <%= order.createdBy ? order.createdBy.name : '-' %></p>
+<p><strong>Fecha de creación:</strong> <%= order.createdAt.toLocaleString() %></p>
+
+<% if (order.status === 'en_proceso') { %>
+  <p><strong>Proceso:</strong> <%= order.processName || '-' %></p>
+  <p><strong>Fecha del proceso:</strong> <%= order.processDate ? order.processDate.toLocaleString() : '-' %></p>
+<% } %>
+
+<% if (order.photoInRoute) { %>
+  <p><strong>Foto en ruta:</strong></p>
+  <img src="/public/<%= order.photoInRoute %>" width="300">
+<% } %>
+
+<% if (order.photoDelivered) { %>
+  <p><strong>Foto de entrega:</strong></p>
+  <img src="/public/<%= order.photoDelivered %>" width="300">
+<% } %>
+
+<p><a href="/orders">Volver al listado</a></p>
+<%- include('../partials/footer') %>

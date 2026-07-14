@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h1>Usuarios</h1>
+<p><a href="/users/create">+ Crear usuario</a></p>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Nombre</th><th>Correo</th><th>Rol</th><th>Departamento</th><th>Estado</th><th>Acciones</th>
+  </tr>
+  <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+      <td><%= u.role ? u.role.name : '-' %></td>
+      <td><%= u.department ? u.department.name : '-' %></td>
+      <td><%= u.status === 'active' ? 'Activo' : 'Inactivo' %></td>
+      <td><a href="/users/<%= u.id %>/edit">Editar</a></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

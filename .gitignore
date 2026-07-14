@@ -1,0 +1,6 @@
+node_modules/
+database.sqlite3
+.env
+*.log
+public/uploads/orders/*
+!public/uploads/orders/.gitkeep

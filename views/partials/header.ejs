@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= typeof title !== 'undefined' ? title : 'Seguimiento de Órdenes' %></title>
+</head>
+<body>
+  <nav>
+    <a href="/">Inicio</a> |
+    <% if (currentUser) { %>
+      <a href="/dashboard">Dashboard</a> |
+      <a href="/users">Usuarios</a> |
+      <a href="/orders">Órdenes</a> |
+      <a href="/orders/archived">Archivadas</a> |
+      <span>Hola, <%= currentUser.name %> (<%= currentUser.role %>)</span> |
+      <form action="/logout" method="POST" style="display:inline">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Iniciar sesión</a>
+    <% } %>
+  </nav>
+  <hr>
+  <% if (typeof successMsg !== 'undefined' && successMsg && successMsg.length) { %>
+    <p style="color:green;"><%= successMsg[0] %></p>
+  <% } %>
+  <% if (typeof error !== 'undefined' && error && error.length) { %>
+    <p style="color:red;"><%= error[0] %></p>
+  <% } %>
+  <main>
